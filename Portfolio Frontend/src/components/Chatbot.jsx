@@ -3,12 +3,12 @@ import { motion, AnimatePresence } from "framer-motion";
 import { HiPaperAirplane, HiX } from "react-icons/hi";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { Client } from "@langchain/langgraph-sdk";
 
-// LangGraph Dev Server Configuration (defaults to local dev server)
-const LANGGRAPH_URL = import.meta.env.VITE_LANGGRAPH_URL || "http://127.0.0.1:2024";
-
-const ASSISTANT_ID = "ProtfolioAgent";
+// Backend API URL (defaults to local FastAPI server on port 8000)
+const BACKEND_URL =
+  import.meta.env.VITE_BACKEND_URL ||
+  import.meta.env.VITE_LANGGRAPH_URL ||
+  "http://127.0.0.1:8000";
 
 const Chatbot = () => {
   const [messages, setMessages] = useState([
@@ -20,9 +20,7 @@ const Chatbot = () => {
   ]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [threadId, setThreadId] = useState(null);
   const [isFocused, setIsFocused] = useState(false);
-  const [client] = useState(() => new Client({ apiUrl: LANGGRAPH_URL }));
   const messagesContainerRef = useRef(null);
   const inputRef = useRef(null);
 
@@ -61,67 +59,83 @@ const Chatbot = () => {
 
     const userMessage = input.trim();
     setInput("");
+
+    // Prepare previous messages for conversation history
+    const historyPayload = messages
+      .filter((m) => m.type === "user" || m.type === "ai")
+      .map((m) => ({
+        type: m.type === "user" ? "human" : "ai",
+        content: m.content,
+      }));
+
     setMessages((prev) => [...prev, { type: "user", content: userMessage }]);
     setIsLoading(true);
-    // Keep focus active to show chat history
     setIsFocused(true);
 
     // Create a placeholder for the AI response
     setMessages((prev) => [...prev, { type: "ai", content: "" }]);
 
     try {
-      // Create a new thread if we don't have one
-      let currentThreadId = threadId;
-      if (!currentThreadId) {
-        const thread = await client.threads.create();
-        currentThreadId = thread.thread_id;
-        setThreadId(currentThreadId);
-      }
-
-      // Prepare input data matching your LangGraph agent's expected format
-      const inputData = {
-        human_message: [{ type: "human", content: userMessage }],
-      };
-
-      let fullResponse = "";
-
-      // Stream the response from LangGraph
-      const stream = client.runs.stream(currentThreadId, ASSISTANT_ID, {
-        input: inputData,
-        streamMode: "messages",
+      const response = await fetch(`${BACKEND_URL}/api/chat/stream`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message: userMessage,
+          history: historyPayload,
+        }),
       });
 
-      for await (const chunk of stream) {
-        if (chunk.event === "messages/partial") {
-          if (chunk.data && chunk.data.length > 0) {
-            const message = chunk.data[chunk.data.length - 1];
+      if (!response.ok) {
+        throw new Error(`Server returned status: ${response.status}`);
+      }
 
-            if (message && message.type === "ai") {
-              const content = message.content || "";
+      if (!response.body) {
+        throw new Error("ReadableStream not supported by browser.");
+      }
 
-              if (content && content !== fullResponse) {
-                fullResponse = content;
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let fullResponse = "";
 
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+
+        const chunkText = decoder.decode(value, { stream: true });
+        const lines = chunkText.split("\n\n");
+
+        for (const line of lines) {
+          if (line.startsWith("data: ")) {
+            const dataStr = line.slice(6).trim();
+            if (dataStr === "[DONE]") break;
+
+            try {
+              const parsed = JSON.parse(dataStr);
+              if (parsed.content) {
+                fullResponse += parsed.content;
                 setMessages((prev) => {
                   const newMessages = [...prev];
                   const lastMessage = newMessages[newMessages.length - 1];
-                  if (lastMessage.type === "ai") {
+                  if (lastMessage && lastMessage.type === "ai") {
                     lastMessage.content = fullResponse;
                   }
                   return newMessages;
                 });
+              } else if (parsed.error) {
+                throw new Error(parsed.error);
               }
+            } catch (jsonErr) {
+              // Ignore partial JSON chunks
             }
           }
         }
       }
     } catch (error) {
-      console.error("LangGraph error:", error);
+      console.error("Chat error:", error);
       setMessages((prev) => {
         const newMessages = [...prev];
         const lastMessage = newMessages[newMessages.length - 1];
-        if (lastMessage.type === "ai" && lastMessage.content === "") {
-          // Remove empty AI placeholder
+        if (lastMessage && lastMessage.type === "ai" && lastMessage.content === "") {
           newMessages.pop();
         }
         return [
@@ -129,7 +143,7 @@ const Chatbot = () => {
           {
             type: "error",
             content:
-              "Failed to connect to AI. Make sure the LangGraph server is running.",
+              "Unable to connect to AI assistant. Please check if the backend service is running.",
           },
         ];
       });
