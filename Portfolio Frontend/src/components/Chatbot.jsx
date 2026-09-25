@@ -37,6 +37,21 @@ const Chatbot = () => {
   };
 
   useEffect(() => {
+    const nav = document.querySelector("nav");
+    if (isFocused) {
+      document.body.style.overflow = "hidden";
+      if (nav) nav.style.display = "none";
+    } else {
+      document.body.style.overflow = "unset";
+      if (nav) nav.style.display = "";
+    }
+    return () => {
+      document.body.style.overflow = "unset";
+      if (nav) nav.style.display = "";
+    };
+  }, [isFocused]);
+
+  useEffect(() => {
     if (isFocused) {
       scrollToBottom();
     }
@@ -158,41 +173,56 @@ const Chatbot = () => {
       {/* Full Screen Chat Overlay */}
       <AnimatePresence>
         {isFocused && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.15 }}
+          <div
             onClick={(e) => {
               if (e.target === e.currentTarget) handleClose();
             }}
-            className="fixed inset-0 z-[120] bg-[#0a0a0a] flex flex-col items-center pt-4 sm:pt-6 pb-32 overflow-hidden"
+            className="fixed inset-0 z-[200] bg-black flex flex-col items-center pt-4 sm:pt-6 pb-32 overflow-hidden"
           >
-            {/* Structured Top Header Bar - Prevents Navbar overlap */}
-            <div className="w-full max-w-3xl px-4 sm:px-6 py-3.5 flex items-center justify-between border-b border-white/10 mb-4 bg-neutral-900/90 rounded-2xl z-20 shadow-lg">
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#a3e635]/25 via-emerald-500/15 to-[#a3e635]/10 border border-[#a3e635]/40 flex items-center justify-center text-[#a3e635] shadow-[0_0_12px_rgba(163,230,53,0.25)]">
-                  <RiRobot2Fill size={20} />
+            {/* Top Bar with Essential Info Only */}
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.15 }}
+              className="w-full max-w-3xl px-4 sm:px-6 py-3.5 flex items-center justify-between border border-white/10 mb-4 bg-neutral-900/90 rounded-2xl z-20 shadow-2xl backdrop-blur-xl"
+            >
+              <div className="flex items-center gap-3.5">
+                {/* Glowing AI Emblem with Active Pulse */}
+                <div className="relative">
+                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#a3e635]/25 via-emerald-500/15 to-[#a3e635]/10 border border-[#a3e635]/50 flex items-center justify-center text-[#a3e635] shadow-[0_0_16px_rgba(163,230,53,0.3)]">
+                    <RiRobot2Fill size={22} />
+                  </div>
+                  <span className="absolute -top-0.5 -right-0.5 flex h-2.5 w-2.5">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#a3e635] opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#a3e635]"></span>
+                  </span>
                 </div>
+
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-white font-semibold text-base tracking-wide">
+                    <h3 className="text-white font-semibold text-base tracking-tight">
                       Aryan's AI Assistant
+                    </h3>
+                    <span className="px-2 py-0.5 text-[10px] font-bold bg-[#a3e635]/15 text-[#a3e635] border border-[#a3e635]/30 rounded-full tracking-wider uppercase">
+                      Online
                     </span>
-                    <span className="w-2 h-2 rounded-full bg-[#a3e635] animate-pulse" />
                   </div>
-                  <p className="text-white/40 text-xs">Powered by LangGraph & Gemini 2.5</p>
+                  <p className="text-white/50 text-xs mt-0.5">
+                    Ask about projects, skills & experience
+                  </p>
                 </div>
               </div>
 
               <button
                 onClick={handleClose}
-                className="p-2.5 bg-white/10 text-white/80 hover:text-white hover:bg-red-500/20 hover:text-red-400 transition-all rounded-full border border-white/10 cursor-pointer"
+                className="flex items-center gap-1.5 px-3 py-1.5 bg-white/10 hover:bg-red-500/20 text-white/80 hover:text-red-400 transition-all rounded-xl border border-white/10 hover:border-red-500/30 text-xs font-medium cursor-pointer group"
                 aria-label="Close Chat"
               >
-                <HiX size={20} />
+                <span>ESC</span>
+                <HiX size={16} className="group-hover:rotate-90 transition-transform duration-200" />
               </button>
-            </div>
+            </motion.div>
 
             {/* Messages Area */}
             <div ref={messagesContainerRef} className="w-full max-w-3xl h-full overflow-y-auto px-4 space-y-6 no-scrollbar overscroll-contain">
@@ -336,12 +366,12 @@ const Chatbot = () => {
                   </div>
                 )}
             </div>
-          </motion.div>
+          </div>
         )}
       </AnimatePresence>
 
       {/* Input Bar (Fixed Bottom Center - High z-index) */}
-      <div className="fixed bottom-8 left-1/2 -translate-x-1/2 w-[90%] max-w-3xl z-[130]">
+      <div className="fixed bottom-8 left-1/2 -translate-x-1/2 w-[90%] max-w-3xl z-[220]">
         <form onSubmit={handleSend} className="relative group">
           <div
             className={`absolute inset-0 bg-gradient-to-r from-[#a3e635]/20 to-blue-500/20 rounded-2xl blur-xl transition-opacity duration-300 pointer-events-none ${isFocused ? "opacity-100" : "opacity-0 group-hover:opacity-50"}`}
