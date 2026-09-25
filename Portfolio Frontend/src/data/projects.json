@@ -1,0 +1,42 @@
+[
+  {
+    "id": "1",
+    "title": "Luxoria — Luxury Fleet Orchestration Platform",
+    "category": "Full Stack & Cloud",
+    "description": "Full-stack luxury car rental platform with dedicated user/vendor/admin dashboards, Razorpay payments, and real-time availability.",
+    "cover_image": "https://calibremag.com/wp-content/uploads/2025/04/Rolls-Royce-Ghost-Series-II-Scotland-2025-CALIBRE-01.webp",
+    "tags": ["React 19", "Node.js", "Express", "MongoDB", "Razorpay", "JWT"],
+    "link": "https://luxoria-iota.vercel.app",
+    "repo": "https://github.com/Aaryan-9784/Luxoria"
+  },
+  {
+    "id": "2",
+    "title": "BookMyTable — Restaurant Reservation Engine",
+    "category": "MERN & Real-Time",
+    "description": "High-concurrency table reservation platform with dining zone management, real-time Server-Sent Events, and token deposit guarantees.",
+    "cover_image": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1200&auto=format&fit=crop",
+    "tags": ["MERN Stack", "Server-Sent Events", "JWT", "Cloudinary", "Nodemailer"],
+    "link": "https://book-my-table-dun.vercel.app",
+    "repo": "https://github.com/Aaryan-9784/BookMyTable"
+  },
+  {
+    "id": "3",
+    "title": "Skillora — Freelancer OS & AI Marketplace",
+    "category": "Full Stack & AI",
+    "description": "Freelancer workspace with Google Gemini AI project copilot, WebSockets/WebRTC collaboration, and Razorpay escrow payments.",
+    "cover_image": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop",
+    "tags": ["Gemini AI", "Socket.IO", "WebRTC", "React", "Node.js", "MongoDB"],
+    "link": "https://skillora-gamma.vercel.app",
+    "repo": "https://github.com/Aaryan-9784/Skillora"
+  },
+  {
+    "id": "4",
+    "title": "PayVigil — Autonomous AI Payment Recovery",
+    "category": "AI & FinTech",
+    "description": "Autonomous AI revenue assurance engine with sub-200ms multi-agent diagnosis and self-healing recovery for Razorpay payment failures.",
+    "cover_image": "https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=1200&auto=format&fit=crop",
+    "tags": ["FastAPI", "Python", "Supabase", "WebSockets", "Razorpay"],
+    "link": "https://pay-vigil.vercel.app",
+    "repo": "https://github.com/Aaryan-9784/PayVigil"
+  }
+]

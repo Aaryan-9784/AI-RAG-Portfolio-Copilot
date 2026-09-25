@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+venv/
+.venv/
+env/
+
+# Environment Variables & Secrets
+.env
+.env.*
+!.env.example
+
+# Build & runtime artifacts
+dist/
+dist-ssr/
+build/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.langgraph_api/
+*.log
+
+# System & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

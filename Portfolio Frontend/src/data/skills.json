@@ -1,0 +1,42 @@
+[
+  {
+    "category": "Languages",
+    "skills": [
+      "C/C++",
+      "Python",
+      "JavaScript",
+      "SQL",
+      "HTML/CSS"
+    ]
+  },
+  {
+    "category": "Frameworks & Backend",
+    "skills": [
+      "React.js",
+      "Node.js",
+      "Express.js",
+      "Redux Toolkit",
+      "REST APIs",
+      "Socket.IO"
+    ]
+  },
+  {
+    "category": "Databases",
+    "skills": [
+      "MongoDB",
+      "PostgreSQL",
+      "MySQL"
+    ]
+  },
+  {
+    "category": "Cloud & Tools",
+    "skills": [
+      "AWS",
+      "Git/GitHub",
+      "Docker",
+      "Postman",
+      "Render",
+      "Vercel"
+    ]
+  }
+]

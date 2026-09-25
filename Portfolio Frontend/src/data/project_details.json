@@ -1,0 +1,82 @@
+[
+    {
+        "id": "1",
+        "title": "Luxoria — Ultra-Luxury Fleet Orchestration Platform",
+        "year": "2026",
+        "highlights": [
+            "Enterprise-grade luxury car rental platform with dedicated User, Vendor, and Admin portals",
+            "Real-time vehicle availability checks and Razorpay payment integration with HMAC-256 signature verification",
+            "Secure role-based access control (RBAC), JWT authentication, and Google OAuth",
+            "Integrated Cloudinary and Nodemailer for secure media storage and transactional booking confirmations"
+        ],
+        "description": "LUXORIA™ is an enterprise-grade digital automotive marketplace engineered for the luxury and exotic mobility sector. Built with React 19, Vite, Node.js, Express, and MongoDB Atlas. Features complete booking lifecycles, automated escrow settlements, refund management, and OWASP-hardened security architecture.",
+        "video": "",
+        "gallery": [
+            "https://calibremag.com/wp-content/uploads/2025/04/Rolls-Royce-Ghost-Series-II-Scotland-2025-CALIBRE-01.webp",
+            "https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1200&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=1200&auto=format&fit=crop"
+        ],
+        "link": "https://luxoria-iota.vercel.app",
+        "repo": "https://github.com/Aaryan-9784/Luxoria"
+    },
+    {
+        "id": "2",
+        "title": "BookMyTable — Restaurant Reservation & Venue Management",
+        "year": "2025",
+        "highlights": [
+            "Enterprise full-stack MERN restaurant reservation and venue operations engine",
+            "Multi-zone dining inventory (Main Hall, Terrace, VIP, Rooftop) with real-time seat holds",
+            "Native Server-Sent Events (SSE) for real-time reservation notifications without polling overhead",
+            "CSRF protection, rate limiting, input sanitization, and automated transactional emails via Nodemailer"
+        ],
+        "description": "A high-concurrency table reservation and operations management ecosystem engineered with React 18, Node.js, Express, and MongoDB Atlas. Features multi-tier Role-Based Access Control (RBAC), dining zone inventory, token deposit guarantees (₹150) protecting restaurants against no-shows, and live analytics dashboards.",
+        "video": "",
+        "gallery": [
+            "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1200&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?q=80&w=1200&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1200&auto=format&fit=crop"
+        ],
+        "link": "https://book-my-table-dun.vercel.app",
+        "repo": "https://github.com/Aaryan-9784/BookMyTable"
+    },
+    {
+        "id": "3",
+        "title": "Skillora — Freelancer Operating System & AI Marketplace",
+        "year": "2026",
+        "highlights": [
+            "Unified freelancer OS, client collaboration portal, and talent marketplace",
+            "Integrated Google Gemini AI copilot for project planning, automated task breakdowns, and contract drafting",
+            "Peer-to-peer WebRTC video collaboration and real-time Kanban boards powered by Socket.IO",
+            "Milestone-based escrow payment security with Razorpay and comprehensive CRM invoicing analytics"
+        ],
+        "description": "Next-generation SaaS platform built with React 18, Vite, Express.js, MongoDB 8, and Tailwind CSS. Unifies project execution, client lifecycle management, milestone escrow payments, peer-to-peer WebRTC video calls, and Google Gemini 1.5 generative AI assistance into a single high-performance platform.",
+        "video": "",
+        "gallery": [
+            "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?q=80&w=1200&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1531403009284-440f080d1e12?q=80&w=1200&auto=format&fit=crop"
+        ],
+        "link": "https://skillora-gamma.vercel.app",
+        "repo": "https://github.com/Aaryan-9784/Skillora"
+    },
+    {
+        "id": "4",
+        "title": "PayVigil — Autonomous AI Payment Recovery Engine",
+        "year": "2026",
+        "highlights": [
+            "Developed for Razorpay Buildathon 2026 (Track 3: Autonomous Revenue Recovery)",
+            "Sub-200ms multi-agent root cause diagnosis on payment.failed webhooks with HMAC-SHA256 signature verification",
+            "Intelligent recovery routing: Smart Gateway Auto-Retry, 1-Click Multi-Channel links, and VIP concierge escalation",
+            "FastAPI backend, Supabase PostgreSQL, real-time WebSockets, and 43/43 automated test suite passing"
+        ],
+        "description": "An enterprise-grade Autonomous AI Revenue Recovery Engine built natively for the Razorpay ecosystem. It intercepts payment.failed webhooks, performs sub-200ms multi-agent root cause diagnosis (transient gateway error vs. card limit vs. high-risk order), and executes self-healing recovery workflows to prevent cart abandonment.",
+        "video": "",
+        "gallery": [
+            "https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=1200&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200&auto=format&fit=crop"
+        ],
+        "link": "https://pay-vigil.vercel.app",
+        "repo": "https://github.com/Aaryan-9784/PayVigil"
+    }
+]
