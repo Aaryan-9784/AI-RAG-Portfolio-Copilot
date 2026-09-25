@@ -1,9 +1,9 @@
 import React, { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { HiPaperAirplane, HiX, HiUser } from "react-icons/hi";
+import { RiRobot2Fill } from "react-icons/ri";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import heroImage from "../assets/images/Aryan_Patel_Image.jpeg";
 
 // Backend API URL (defaults to local FastAPI server on port 8000)
 const BACKEND_URL =
@@ -166,26 +166,33 @@ const Chatbot = () => {
             onClick={(e) => {
               if (e.target === e.currentTarget) handleClose();
             }}
-            className="fixed inset-0 z-[90] bg-black/95 backdrop-blur-xl flex flex-col items-center pt-20 pb-32"
+            className="fixed inset-0 z-[120] bg-[#0a0a0a] flex flex-col items-center pt-4 sm:pt-6 pb-32 overflow-hidden"
           >
-            {/* Header */}
-            <div className="absolute top-6 left-6 flex items-center gap-3">
-              <div className="w-3 h-3 rounded-full bg-[#a3e635] animate-pulse" />
-              <span className="text-[#a3e635] font-mono text-lg">
-                Aryan's AI Assistant
-              </span>
-            </div>
+            {/* Structured Top Header Bar - Prevents Navbar overlap */}
+            <div className="w-full max-w-3xl px-4 sm:px-6 py-3.5 flex items-center justify-between border-b border-white/10 mb-4 bg-neutral-900/90 rounded-2xl z-20 shadow-lg">
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#a3e635]/25 via-emerald-500/15 to-[#a3e635]/10 border border-[#a3e635]/40 flex items-center justify-center text-[#a3e635] shadow-[0_0_12px_rgba(163,230,53,0.25)]">
+                  <RiRobot2Fill size={20} />
+                </div>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-white font-semibold text-base tracking-wide">
+                      Aryan's AI Assistant
+                    </span>
+                    <span className="w-2 h-2 rounded-full bg-[#a3e635] animate-pulse" />
+                  </div>
+                  <p className="text-white/40 text-xs">Powered by LangGraph & Gemini 2.5</p>
+                </div>
+              </div>
 
-            <button
-              onClick={handleClose}
-              className="fixed top-6 right-6 p-3 bg-white/10 text-white hover:bg-red-500/20 hover:text-red-500 transition-all rounded-full z-[100] backdrop-blur-md group border border-white/10 cursor-pointer"
-              aria-label="Close Chat"
-            >
-              <HiX
-                size={28}
-                className="group-hover:scale-110 transition-transform"
-              />
-            </button>
+              <button
+                onClick={handleClose}
+                className="p-2.5 bg-white/10 text-white/80 hover:text-white hover:bg-red-500/20 hover:text-red-400 transition-all rounded-full border border-white/10 cursor-pointer"
+                aria-label="Close Chat"
+              >
+                <HiX size={20} />
+              </button>
+            </div>
 
             {/* Messages Area */}
             <div ref={messagesContainerRef} className="w-full max-w-3xl h-full overflow-y-auto px-4 space-y-6 no-scrollbar overscroll-contain">
@@ -203,14 +210,12 @@ const Chatbot = () => {
                     key={index}
                     className={`flex items-start gap-3 ${isUser ? "justify-end" : "justify-start"}`}
                   >
-                    {/* Assistant Avatar with Online Indicator */}
+                    {/* Assistant Avatar with Chatbot Symbol */}
                     {!isUser && (
                       <div className="relative flex-shrink-0 mt-1">
-                        <img
-                          src={heroImage}
-                          alt="Aryan AI"
-                          className="w-9 h-9 rounded-full object-cover ring-2 ring-[#a3e635]/50 shadow-md bg-neutral-900"
-                        />
+                        <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#a3e635]/25 via-emerald-500/15 to-[#a3e635]/10 border border-[#a3e635]/50 flex items-center justify-center text-[#a3e635] shadow-[0_0_14px_rgba(163,230,53,0.3)]">
+                          <RiRobot2Fill size={19} />
+                        </div>
                         <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-[#a3e635] border-2 border-black rounded-full" />
                       </div>
                     )}
@@ -310,18 +315,16 @@ const Chatbot = () => {
                 );
               })}
 
-              {/* Realistic AI Typing Indicator (Shows only when waiting for first response token) */}
+              {/* Realistic AI Typing Indicator with Chatbot Symbol */}
               {isLoading &&
                 (!messages[messages.length - 1] ||
                   messages[messages.length - 1].type !== "ai" ||
                   !messages[messages.length - 1].content) && (
                   <div className="flex items-start gap-3 justify-start">
                     <div className="relative flex-shrink-0 mt-1">
-                      <img
-                        src={heroImage}
-                        alt="Aryan AI"
-                        className="w-9 h-9 rounded-full object-cover ring-2 ring-[#a3e635]/50 shadow-md bg-neutral-900"
-                      />
+                      <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#a3e635]/25 via-emerald-500/15 to-[#a3e635]/10 border border-[#a3e635]/50 flex items-center justify-center text-[#a3e635] shadow-[0_0_14px_rgba(163,230,53,0.3)]">
+                        <RiRobot2Fill size={19} />
+                      </div>
                       <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-[#a3e635] border-2 border-black rounded-full animate-ping" />
                     </div>
 
@@ -337,8 +340,8 @@ const Chatbot = () => {
         )}
       </AnimatePresence>
 
-      {/* Input Bar (Fixed Bottom Center - No layout prop to prevent position jump glitch) */}
-      <div className="fixed bottom-8 left-1/2 -translate-x-1/2 w-[90%] max-w-3xl z-[100]">
+      {/* Input Bar (Fixed Bottom Center - High z-index) */}
+      <div className="fixed bottom-8 left-1/2 -translate-x-1/2 w-[90%] max-w-3xl z-[130]">
         <form onSubmit={handleSend} className="relative group">
           <div
             className={`absolute inset-0 bg-gradient-to-r from-[#a3e635]/20 to-blue-500/20 rounded-2xl blur-xl transition-opacity duration-300 pointer-events-none ${isFocused ? "opacity-100" : "opacity-0 group-hover:opacity-50"}`}
