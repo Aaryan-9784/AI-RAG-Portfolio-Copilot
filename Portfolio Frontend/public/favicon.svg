@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <rect width="100" height="100" rx="22" fill="#000000"/>
-  <text x="14" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Outfit', 'Inter', 'Segoe UI', Roboto, sans-serif" font-weight="900" font-size="52" fill="#FFFFFF" letter-spacing="-2">AP</text>
-  <circle cx="85" cy="64" r="7" fill="#a3e635"/>
+  <rect width="100" height="100" rx="22" fill="#121212" stroke="#ffffff" stroke-opacity="0.15" stroke-width="2"/>
+  <text x="14" y="67" font-family="'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="800" font-size="52" fill="#FFFFFF" letter-spacing="-1">AP</text>
+  <circle cx="84" cy="63" r="7.5" fill="#a3e635"/>
 </svg>
