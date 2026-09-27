@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { HiMenuAlt3, HiX } from 'react-icons/hi';
 import socialsData from '../data/socials.json';
-
 import Logo from './Logo';
 
 const Navbar = () => {
@@ -23,16 +22,13 @@ const Navbar = () => {
 
   return (
     <nav className="fixed top-0 left-0 w-full z-50 glass border-b border-white/10">
-      <div className="max-w-7xl mx-auto px-6 py-4 md:py-5 flex justify-between items-center">
+      <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
         <a
           href="#home"
-          className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a3e635] rounded-xl"
-          aria-label="Aryan Patel - Home"
+          className="flex items-center group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a3e635] rounded-xl"
+          aria-label="AP - Home"
         >
-          <Logo size={38} className="transition-transform duration-300 group-hover:scale-105" />
-          <span className="text-xl font-bold text-white tracking-tight group-hover:text-white transition-colors">
-            Aryan Patel<span className="text-[#a3e635]">.</span>
-          </span>
+          <Logo size={40} className="transition-transform duration-300 group-hover:scale-105" />
         </a>
 
         {/* Desktop Menu */}
