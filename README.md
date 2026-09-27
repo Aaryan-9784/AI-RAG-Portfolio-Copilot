@@ -13,7 +13,7 @@
 
 <br/>
 
-### 🚀 **[Explore Live Portfolio](https://aryan-patel-portfolio-eosin.vercel.app)** &nbsp;•&nbsp; 📖 **[Interactive Swagger API Docs](https://aryan-patel-portfolio.onrender.com/docs)** &nbsp;•&nbsp; 📄 **[View Resume](https://drive.google.com/file/d/1XZa7tROTEPQgrOQ0_DTkWM5QT5nUe0gX/view?usp=sharing)**
+### 🚀 **[Explore Live Portfolio](https://aryan-patel-portfolio-eosin.vercel.app)** &nbsp;•&nbsp; 📖 **[Interactive Swagger API Docs](https://aryan-patel-portfolio.onrender.com/docs)** &nbsp;•&nbsp; 📄 **[View Resume](https://drive.google.com/file/d/1_mXTRFLS-aJG3GBKVOFcaUr_o7B-_P85/view?usp=sharing)**
 
 *An enterprise-grade, full-stack portfolio paired with a real-time, stateful conversational Retrieval-Augmented Generation (RAG) assistant.*
 
@@ -429,7 +429,7 @@ Content-Type: application/json
 - 💼 **LinkedIn**: [linkedin.com/in/aspatel9784](https://www.linkedin.com/in/aspatel9784/)
 - 🐙 **GitHub**: [github.com/Aaryan-9784](https://github.com/Aaryan-9784)
 - 📧 **Email**: [aaryanpatel9784@gmail.com](mailto:aaryanpatel9784@gmail.com)
-- 📄 **Resume**: [Download / View PDF](https://drive.google.com/file/d/1XZa7tROTEPQgrOQ0_DTkWM5QT5nUe0gX/view?usp=sharing)
+- 📄 **Resume**: [Download / View PDF](https://drive.google.com/file/d/1_mXTRFLS-aJG3GBKVOFcaUr_o7B-_P85/view?usp=sharing)
 - 🏅 **AWS Certification**: [Credly Verification](https://www.credly.com/badges/30a8f910-3dee-4593-a6b8-5c2881001230/public_url)
 
 ---
