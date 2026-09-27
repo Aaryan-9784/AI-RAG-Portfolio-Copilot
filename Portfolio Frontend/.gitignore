@@ -1,5 +1,15 @@
-# Logs
-logs
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build & Dist outputs
+dist/
+dist-ssr/
+build/
+*.tsbuildinfo
+
+# Logs & Debug
+logs/
 *.log
 npm-debug.log*
 yarn-debug.log*
@@ -7,21 +17,33 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
-*.local
+# Environment & Secrets
 .env
 .env.*
+*.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
 !.env.example
 
-# Editor directories and files
+# IDE & Editor files
 .vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
 !.vscode/extensions.json
-.idea
-.DS_Store
+.idea/
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
+*.swo
+*.swn
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+

@@ -1,4 +1,44 @@
-venv
+# Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+
+# Python Bytecode & Cache
 __pycache__/
-.langgraph_api
+*.py[cod]
+*$py.class
+*.pyd
+*.pyo
+
+# Testing & Quality
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+
+# LangGraph & Framework Caches
+.langgraph_api/
+.langchain/
+
+# Environment & Secrets
 .env
+.env.*
+*.env
+!.env.example
+
+# Logs
+logs/
+*.log
+pip-log.txt
+
+# OS & IDEs
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
