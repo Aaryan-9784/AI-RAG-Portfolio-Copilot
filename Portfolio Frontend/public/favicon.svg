@@ -1,5 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <rect width="100" height="100" rx="22" fill="#121212" stroke="#ffffff" stroke-opacity="0.15" stroke-width="2"/>
-  <text x="14" y="67" font-family="'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="800" font-size="52" fill="#FFFFFF" letter-spacing="-1">AP</text>
-  <circle cx="84" cy="63" r="7.5" fill="#a3e635"/>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#18181b"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </linearGradient>
+    <linearGradient id="border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.08"/>
+    </linearGradient>
+  </defs>
+  <rect x="1.5" y="1.5" width="97" height="97" rx="22" fill="url(#bg)" stroke="url(#border)" stroke-width="2"/>
+  <path d="M10.51 66.0 23.16 33.39H31.11L43.63 66.0H35.02L33.09 60.30H20.95L18.92 66.0ZM23.20 53.76H30.84L27.07 42.86Z M46.23 66.0V33.39H60.63Q63.76 33.39 66.26 34.65Q68.77 35.92 70.27 38.26Q71.76 40.61 71.76 43.87Q71.76 47.14 70.27 49.49Q68.77 51.83 66.26 53.07Q63.76 54.32 60.63 54.32H54.46V66.0ZM59.20 39.50H54.46V48.20H59.20Q61.00 48.20 62.28 47.09Q63.57 45.99 63.57 43.87Q63.57 41.76 62.28 40.63Q61.00 39.50 59.20 39.50Z" fill="#FFFFFF"/>
+  <circle cx="83.5" cy="60" r="9" fill="#a3e635" opacity="0.2"/>
+  <circle cx="83.5" cy="60" r="6" fill="#a3e635"/>
 </svg>
